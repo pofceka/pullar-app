@@ -179,6 +179,42 @@ footer { padding: 24px 0; border-top: 1px solid #cec8bd }
   .close { padding-bottom: 60px }
 }
 @media (max-width: 365px) {
-  header nav a:last-child { display: none }
+  header nav:not(.languages) a:last-child { display: none }
   figcaption button { padding: 0 9px }
 }
+footer, header { flex-wrap: wrap; gap: 16px }
+.languages { gap: 16px; font-size: 15px }
+.languages [aria-current], .reading a, .resources small { color: #a03a13 }
+.resources a {
+  display: block;
+  border-bottom: 1px solid #cec8bd;
+  padding: 20px 34px 20px 0;
+  font-size: clamp(19px, 2vw, 25px);
+  letter-spacing: -.03em;
+  position: relative;
+}
+.resources a::after { content: '→'; position: absolute; right: 0; top: 40% }
+.resources small { display: block; font-size: 15px; letter-spacing: 0 }
+.reading { max-width: 730px; margin: 6vw auto 10vw }
+.reading h1 { font-size: clamp(34px, 6vw, 72px); line-height: 1.06; overflow-wrap: anywhere }
+.reading h2 { font-size: clamp(26px, 4vw, 36px); line-height: 1.15; margin: 48px 0 16px }
+.reading p { max-width: none; margin: 0 0 20px }
+.reading p a, #week button { text-decoration: underline; text-underline-offset: 4px }
+.reading .cta { margin: 16px 0; background: #a03a13; color: white; padding: 14px 22px; display: inline-block; border-radius: 32px }
+.reading .cta:hover { background: #342f25 }
+blockquote { border-left: 3px solid #c67245; padding-left: 24px; margin: 24px 0; line-height: 2 }
+#week { background: #eeeae2; border-radius: 24px; padding: 5% }
+#week label, .totals { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px }
+#week input { width: 48%; font: inherit; color: inherit; background: #f8f5ef; border: 1px solid #978e80; padding: 10px; border-radius: 10px }
+.totals { margin: 22px 0 0; border-top: 1px solid #cec8bd; padding-top: 18px; flex-wrap: wrap }
+output { white-space: pre-line; font-weight: 700; line-height: 1.8 }
+@media (max-width: 520px) {
+  header nav a[href^="mailto:"] { display: none }
+  header:has(.languages) { justify-content: center }
+  .reading { margin: 38px auto 60px }
+  footer .languages { order: 3; width: 100% }
+}
+.hero .intro { color: #a03a13; font-size: 16px; font-weight: bold; margin-bottom: 14px }
+.try { display: block; color: #645a47; width: fit-content; font-size: 15px }
+.try:hover { text-decoration: underline; text-underline-offset: 4px }
+@media (max-width: 760px) { .try { margin: auto } }
