@@ -35,7 +35,7 @@ nav { gap: 32px }
 a { color: inherit; text-decoration: none; padding-block: 10px }
 a:hover, h1 span { color: #a03a13 }
 a:focus-visible { outline: 3px solid #a03a13; outline-offset: 5px }
-main {
+.hero {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
@@ -43,7 +43,7 @@ main {
   padding-bottom: 50px;
 }
 h1 {
-  font-size: clamp(72px, 8.4vw, 120px);
+  font-size: clamp(44px, 5.6vw, 78px);
   line-height: .98;
   letter-spacing: -.055em;
   margin: 0 0 28px -.045em;
@@ -63,7 +63,7 @@ figure {
   position: relative;
   display: grid;
   place-items: center;
-  margin: 30px 0;
+  margin: 12px 0;
 }
 .wave {
   position: absolute;
@@ -73,7 +73,7 @@ figure {
   color: #c67245;
 }
 .phone {
-  width: min(55%, 32svh, 310px);
+  width: clamp(210px, min(55%, 29svh), 310px);
   position: relative;
   border-radius: 16% / 8%;
   padding: 8px;
@@ -96,34 +96,89 @@ figure {
   top: 2.7%;
   border-radius: 50px;
 }
-figcaption {
+[hidden] { display: none }
+button, summary { cursor: pointer; font: inherit; color: inherit }
+button { border: none; background: none; padding: 0; min-height: 44px }
+button:focus-visible, summary:focus-visible { outline: 2px solid #a03a13 }
+.phone { transform: perspective(1000px) rotateY(-10deg) rotateZ(3deg) }
+.sheet {
   position: absolute;
-  bottom: 19%;
-  right: 0;
-  background: #fffdf9;
-  box-shadow: 0 10px 30px #342f2526, 0 2px 6px #342f2514;
-  border-radius: 60px;
-  padding: .55em 1.2em .55em .55em;
-  font-size: clamp(16px, 1.5vw, 21px);
-  letter-spacing: -.03em;
-  gap: .6em;
-}
-figcaption svg {
-  width: 1.3em;
-  padding: .48em;
-  border-radius: 50%;
+  inset: auto 5% 7%;
+  padding: 8% 6%;
+  border-radius: 22px;
+  background: #242424;
   color: white;
-  background: #a03a13;
+  box-shadow: 0 6px 30px #000a;
+  font-size: clamp(13px, 1.16vw, 17px);
 }
+.speech, .result, .row, footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.speech { justify-content: start; gap: 10px; text-align: left }
+.sound { display: flex; align-items: center; gap: 2px; height: 26px }
+.sound i { width: 3px; height: 10px; background: #d9794a; border-radius: 4px }
+.sound i:nth-child(even) { height: 19px; animation-delay: -.25s }
+.sound i:nth-child(3) { height: 26px; animation-delay: -.5s }
+@media (prefers-reduced-motion: no-preference) {
+  .playing i { animation: talk .6s infinite alternate }
+  @keyframes talk { to { transform: scaleY(.25) } }
+}
+.result { border-top: 1px solid #444; padding-top: 14px; margin-top: 14px }
+.result strong { color: #ff796e }
+.income strong { color: #40cc7a }
+figcaption { margin-top: 35px; gap: 6px; font-size: 14px }
+figcaption button { padding: 0 14px; border-radius: 24px }
+button:hover, summary:hover, h2 span { color: #a03a13 }
+figcaption [aria-pressed=true] { color: #a03a13; background: #efe2d6; font-weight: bold }
+#play { width: 44px }
+.split {
+  border-top: 1px solid #cec8bd;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 9vw 0;
+  align-items: center;
+}
+h2 { font-size: clamp(40px, 4.6vw, 64px); line-height: 1.04; letter-spacing: -.055em; margin: 0 0 24px }
+.chart { background: #eeeae2; padding: 7%; border-radius: 32px }
+.row { padding: 10px 0 }
+#days { display: grid; grid-template-columns: repeat(7,1fr); margin: 24px 0 }
+#days button { display: flex; flex-direction: column; align-items: center; justify-content: end; font-size: 14px; gap: 8px }
+#days span { background: #cec8bd; width: 65%; border-radius: 6px }
+#days button:hover span { background: #c67245 }
+#days [aria-pressed=true] span { background: #a03a13 }
+#days [aria-pressed=true] { font-weight: bold; color: #a03a13 }
+#purchases .row { border-top: 1px solid #cec8bd }
+#faq { align-items: start }
+details { border-bottom: 1px solid #cec8bd }
+summary { display: flex; justify-content: space-between; gap: 16px; font-size: 20px; padding: 20px 0 }
+summary::-webkit-details-marker { display: none }
+summary::after { content: '+'; color: #a03a13 }
+details[open] summary::after { content: '−' }
+details p { font-size: 17px; max-width: none }
+.close { text-align: center; padding: 3vw 0 8vw }
+.close img { margin-bottom: 16px }
+footer { padding: 24px 0; border-top: 1px solid #cec8bd }
 @media (max-width: 760px) {
   body { width: 88% }
   header { padding: 16px 0 }
-  .brand { font-size: 24px; gap: 4px }
-  .brand img { width: 35px; height: 35px }
-  nav { gap: 16px; font-size: 14px }
-  main { display: block; text-align: center; padding: 40px 0 }
-  h1 { font-size: min(18vw, 90px); margin-bottom: 20px }
-  p { margin: 0 auto 16px; font-size: 17px }
-  figure { max-width: 480px; margin: 40px auto 10px }
-  .phone { width: min(63%, 270px) }
+  .brand { font-size: 23px; gap: 4px }
+  .brand img { width: 32px; height: 32px }
+  nav { gap: 14px; font-size: 14px }
+  .privacy { display: none }
+  .hero { display: block; text-align: center; padding: 40px 0 0 }
+  h1 { font-size: min(11.6vw, 70px); margin-bottom: 20px }
+  p { margin: 0 auto 22px; font-size: 17px }
+  figure { max-width: 480px; margin: 40px auto }
+  .phone { width: min(65%, 270px) }
+  .sheet { font-size: min(3.6vw, 16px) }
+  .split { display: block; padding: 64px 0 }
+  summary { font-size: 17px }
+  #days button { font-size: 12px }
+  .close { padding-bottom: 60px }
+}
+@media (max-width: 365px) {
+  header nav a:last-child { display: none }
+  figcaption button { padding: 0 9px }
 }

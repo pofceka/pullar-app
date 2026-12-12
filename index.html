@@ -7,38 +7,92 @@
   <meta name="description" content="Track income and expenses, see your weekly spending, and log purchases by voice with Pullar Premium for iPhone.">
   <meta name="theme-color" content="#f8f5ef">
   <link rel="icon" href="logo.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
+  <meta name="apple-itunes-app" content="app-id=6795231664">
+  <link rel="canonical" href="https://pofceka.github.io/pullar-app/">
+  <script defer src="demo.js"></script>
 </head>
 <body>
   <header>
     <div class="brand"><img src="logo.png" width="44" height="44" alt="">Pullar</div>
     <nav aria-label="Information">
-      <a href="https://pofceka.github.io/pullar-privacy/">Privacy</a>
+      <a href="#features">Features</a>
+      <a href="#faq">FAQ</a>
+      <a class="privacy" href="https://pofceka.github.io/pullar-privacy/">Privacy</a>
       <a href="mailto:aubuldasev@gmail.com">Support <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
   <main>
+    <div class="hero">
     <section>
-      <h1>Spend it.<br><span>Say it.</span></h1>
-      <p>Track expenses and see where your money goes each week. With Pullar Premium, just say what you spent, review the entry, and save.</p>
+      <h1>Track expenses<br>with <span>your voice.</span></h1>
+      <p>Say what you spent. Pullar Premium turns your words into an entry you can review and save.</p>
       <a class="download" href="https://apps.apple.com/app/id6795231664"><img src="store.svg" width="180" height="60" alt="Download Pullar on the App Store"></a>
     </section>
-    <figure>
+    <figure aria-label="Voice entry examples">
       <svg class="wave" viewBox="0 0 800 400" aria-hidden="true">
         <path fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"
           d="M8 197v6 M24 191v18 M40 180v40 M56 188v24 M72 168v64 M88 146v108 M104 121v158 M120 157v86 M136 181v38 M152 165v70 M168 135v130 M184 86v228 M200 46v308 M216 104v192 M232 146v108 M248 130v140 M264 86v228 M280 50v300 M296 24v352 M312 80v240 M328 114v172 M344 138v124 M360 90v220 M376 66v268 M392 106v188 M408 142v116 M424 118v164 M440 110v180 M456 89v222 M472 120v160 M488 150v100 M504 97v206 M520 65v270 M536 103v194 M552 136v128 M568 155v90 M584 113v174 M600 58v284 M616 16v368 M632 68v264 M648 101v198 M664 152v96 M680 173v54 M696 143v114 M712 122v156 M728 145v110 M744 163v74 M760 187v26 M776 178v44 M792 195v10"/>
       </svg>
       <div class="phone">
         <img src="home.webp" alt="Pullar’s weekly expense chart, balance, spending by category, and recent transactions.">
+        <div class="sheet">
+          <div class="speech"><span class="sound" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="phrase">“12 dollars for lunch”</span></div>
+          <div class="result"><span id="category">Eating out</span><strong id="amount">−$12.00</strong></div>
+        </div>
       </div>
-      <figcaption>
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <rect x="9" y="2" width="6" height="13" rx="3" fill="currentColor" stroke="none"/>
-          <path d="M6 11a6 6 0 0 0 12 0 M12 17v4 M9 21h6"/>
-        </svg>
-        “12 dollars for lunch”
+      <figcaption hidden>
+        <button aria-pressed="true">Lunch</button>
+        <button aria-pressed="false">Taxi</button>
+        <button aria-pressed="false">Salary</button>
+        <button id="play" aria-label="Pause examples">Ⅱ</button>
       </figcaption>
     </figure>
+    </div>
+    <section class="split" id="features">
+      <div>
+        <h2>Where did it go<br><span>this week?</span></h2>
+        <p>See your spending day by day. Tap a day on the chart to see the purchases behind it.</p>
+      </div>
+      <div class="chart" hidden aria-label="Example spending for one week">
+        <div class="row"><b>Weekly expenses</b><strong id="total"></strong></div>
+        <div id="days" role="group" aria-label="Choose a day"></div>
+        <div id="purchases" aria-live="polite"></div>
+      </div>
+    </section>
+    <section class="split" id="faq">
+      <h2>Good to know<span>.</span></h2>
+      <div>
+        <details>
+          <summary>Can I use Pullar for free?</summary>
+          <p>Yes. Enter income and expenses by hand, customize categories, and review your spending charts for free. Premium adds voice entry, recurring transactions, and extra app icons.</p>
+        </details>
+        <details>
+          <summary>How does voice entry work?</summary>
+          <p>With Premium, tap the microphone and say the amount and what you bought. Check the amount and category before saving. Voice entry needs an internet connection.</p>
+        </details>
+        <details>
+          <summary>Can I export my transactions?</summary>
+          <p>Export a CSV file to open in a spreadsheet, or create a JSON backup you can restore in Pullar.</p>
+        </details>
+        <details>
+          <summary>What do I need to get started?</summary>
+          <p>An iPhone running iOS 18 or later and an Apple Account to sign in.</p>
+        </details>
+      </div>
+    </section>
+    <div class="close">
+      <img src="logo.png" width="64" height="64" alt="">
+      <h2>Try Pullar on iPhone.</h2>
+      <a class="download" href="https://apps.apple.com/app/id6795231664"><img src="store.svg" width="180" height="60" alt="Download Pullar on the App Store"></a>
+    </div>
   </main>
+  <footer>
+    <b>© Pullar</b>
+    <nav aria-label="Contact and legal">
+      <a href="https://pofceka.github.io/pullar-privacy/">Privacy policy</a>
+      <a href="mailto:aubuldasev@gmail.com">Support ↗</a>
+    </nav>
+  </footer>
 </body>
 </html>
