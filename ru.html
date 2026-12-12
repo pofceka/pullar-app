@@ -7,7 +7,7 @@
   <meta name="description" content="Записывайте расходы и доходы на iPhone, смотрите траты за неделю и разбивку по категориям в Pullar.">
   <link rel="canonical" href="https://pofceka.github.io/pullar-app/ru.html">
   <link rel="icon" href="logo.png">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
     <link rel="alternate" hreflang="en" href="https://pofceka.github.io/pullar-app/">
   <link rel="alternate" hreflang="es" href="https://pofceka.github.io/pullar-app/es.html">
   <link rel="alternate" hreflang="ru" href="https://pofceka.github.io/pullar-app/ru.html">
@@ -16,22 +16,43 @@
   <meta property="og:url" content="https://pofceka.github.io/pullar-app/ru.html">
   <meta property="og:image" content="https://pofceka.github.io/pullar-app/logo.png">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Pullar", "applicationCategory": "FinanceApplication", "operatingSystem": "iOS 18+", "downloadUrl": "https://apps.apple.com/app/id6795231664", "url": "https://pofceka.github.io/pullar-app/ru.html", "image": "https://pofceka.github.io/pullar-app/logo.png", "inLanguage": "ru"}</script>
+  <link rel="stylesheet" href="tour.css?v=4">
+  <link rel="preload" href="fonts/SourceSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
+  <script defer src="tour.js?v=4"></script>
 </head>
 <body>
-  <header>
-    <a class="brand" href="./"><img src="logo.png" width="44" height="44" alt="">Pullar</a>
-    <nav class="languages" aria-label="Language"><a lang="en" href="./">English</a><a lang="es" href="es.html">Español</a><a lang="ru" href="ru.html" aria-current="page">Русский</a></nav>
-  </header>
-  <main class="reading">
+  <div class="landscape">
+    <header>
+      <a class="brand" href="./"><img src="logo.png" width="40" height="40" alt="">Pullar</a>
+      <nav class="languages" aria-label="Language"><a lang="en" href="./">English</a><a lang="es" href="es.html">Español</a><a lang="ru" href="ru.html" aria-current="page">Русский</a></nav>
+      <a class="get" href="https://apps.apple.com/app/id6795231664"><svg viewBox="9 7 20 26" aria-hidden="true"><path d="M24.76888,20.30068a4.94881,4.94881,0,0,1,2.35656-4.15206,5.06566,5.06566,0,0,0-3.99116-2.15768c-1.67924-.17626-3.30719,1.00483-4.1629,1.00483-.87227,0-2.18977-.98733-3.6085-.95814a5.31529,5.31529,0,0,0-4.47292,2.72787c-1.934,3.34842-.49141,8.26947,1.3612,10.97608.9269,1.32535,2.01018,2.8058,3.42763,2.7533,1.38706-.05753,1.9051-.88448,3.5794-.88448,1.65876,0,2.14479.88448,3.591.8511,1.48838-.02416,2.42613-1.33124,3.32051-2.66914a10.962,10.962,0,0,0,1.51842-3.09251A4.78205,4.78205,0,0,1,24.76888,20.30068Z" style="fill: #fff"/><path d="M22.03725,12.21089a4.87248,4.87248,0,0,0,1.11452-3.49062,4.95746,4.95746,0,0,0-3.20758,1.65961,4.63634,4.63634,0,0,0-1.14371,3.36139A4.09905,4.09905,0,0,0,22.03725,12.21089Z" style="fill: #fff"/></svg>Скачать</a>
 
-    <h1>Записывайте расходы <span>голосом.</span></h1>
+    </header>
+    <section class="hero" aria-labelledby="headline">
+      <div class="copy">
+        <h1 id="headline">Учёт расходов<br><em>голосом.</em></h1>
+        <p>Скажите, сколько потратили, и проверьте запись в Pullar Premium. На графике видно, куда уходят деньги за неделю.</p>
+        <div class="actions">
+          <a class="cta" href="https://apps.apple.com/app/id6795231664"><svg viewBox="9 7 20 26" aria-hidden="true"><path d="M24.76888,20.30068a4.94881,4.94881,0,0,1,2.35656-4.15206,5.06566,5.06566,0,0,0-3.99116-2.15768c-1.67924-.17626-3.30719,1.00483-4.1629,1.00483-.87227,0-2.18977-.98733-3.6085-.95814a5.31529,5.31529,0,0,0-4.47292,2.72787c-1.934,3.34842-.49141,8.26947,1.3612,10.97608.9269,1.32535,2.01018,2.8058,3.42763,2.7533,1.38706-.05753,1.9051-.88448,3.5794-.88448,1.65876,0,2.14479.88448,3.591.8511,1.48838-.02416,2.42613-1.33124,3.32051-2.66914a10.962,10.962,0,0,0,1.51842-3.09251A4.78205,4.78205,0,0,1,24.76888,20.30068Z" style="fill: #fff"/><path d="M22.03725,12.21089a4.87248,4.87248,0,0,0,1.11452-3.49062,4.95746,4.95746,0,0,0-3.20758,1.65961,4.63634,4.63634,0,0,0-1.14371,3.36139A4.09905,4.09905,0,0,0,22.03725,12.21089Z" style="fill: #fff"/></svg>App Store</a>
+          <button id="watch" hidden>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="currentColor" d="M13 10.9a1 1 0 0 1 1.5-.8l8 5.1a1 1 0 0 1 0 1.6l-8 5.1a1 1 0 0 1-1.5-.8Z"/></svg>
+            Смотреть демо
+          </button>
+        </div>
+      </div>
+      <div id="preview">
+        <img class="fallback" src="home.webp" alt="Обзор трат в Pullar">
+      </div>
+    </section>
+  </div>
+  <main class="reading">
     <p>К вечеру уже не помните, сколько стоил обед? В Pullar Premium нажмите на микрофон и скажите «Обед за 500 рублей». Проверьте сумму и категорию, затем сохраните запись. Для голосового ввода нужен интернет.</p>
     <h2>На что ушли деньги за неделю?</h2>
     <p>Выберите день на графике, чтобы увидеть все покупки. Разбивка по категориям покажет, сколько вы потратили на еду, такси и другие поездки.</p>
     <h2>Что доступно бесплатно?</h2>
     <p>Вводите расходы и доходы вручную, настраивайте категории и выгружайте данные в CSV. В Premium доступны голосовой ввод и повторяющиеся операции.</p>
     <p>Для работы нужен iPhone с iOS 18 или новее и вход через Apple.</p>
-    <a class="cta" href="https://apps.apple.com/app/id6795231664">Скачать Pullar в App Store ↗</a>
+    <a class="cta" href="https://apps.apple.com/app/id6795231664">Скачать Pullar в App Store</a>
   </main>
   <footer><a href="./">© Pullar</a><a href="https://pofceka.github.io/pullar-privacy/ru.html">Конфиденциальность</a></footer>
 </body>
