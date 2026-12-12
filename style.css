@@ -1,0 +1,129 @@
+@font-face {
+  font-family: Golos;
+  src: url(fonts/GolosText-Regular.ttf);
+  font-display: swap;
+}
+@font-face {
+  font-family: Golos;
+  src: url(fonts/GolosText-Bold.ttf);
+  font-weight: 700;
+  font-display: swap;
+}
+body {
+  margin: auto;
+  width: min(84%, 1140px);
+  background: #f8f5ef;
+  color: #342f25;
+  font: 16px/1.5 Golos, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+header, nav, .brand, figcaption {
+  display: flex;
+  align-items: center;
+}
+header {
+  padding: 32px 0;
+  justify-content: space-between;
+}
+.brand {
+  gap: 8px;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -.05em;
+}
+nav { gap: 32px }
+a { color: inherit; text-decoration: none; padding-block: 10px }
+a:hover, h1 span { color: #a03a13 }
+a:focus-visible { outline: 3px solid #a03a13; outline-offset: 5px }
+main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: calc(100svh - 160px);
+  padding-bottom: 50px;
+}
+h1 {
+  font-size: clamp(72px, 8.4vw, 120px);
+  line-height: .98;
+  letter-spacing: -.055em;
+  margin: 0 0 28px -.045em;
+}
+p {
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.55;
+  color: #645a47;
+  max-width: 21em;
+  text-wrap: pretty;
+  margin: 0 8% 26px 0;
+}
+.download { display: inline-block }
+.download img { display: block }
+.download:hover { opacity: .8 }
+figure {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 30px 0;
+}
+.wave {
+  position: absolute;
+  width: 111%;
+  top: 44%;
+  transform: translateY(-50%);
+  color: #c67245;
+}
+.phone {
+  width: min(55%, 32svh, 310px);
+  position: relative;
+  border-radius: 16% / 8%;
+  padding: 8px;
+  background: #080808;
+  box-shadow: 0 0 0 2px #77736e, 0 0 0 4px #282520,
+              0 28px 48px -12px #342f2545, 0 8px 12px #342f2522;
+}
+.phone img {
+  display: block;
+  width: 100%;
+  border-radius: 14% / 6.5%;
+}
+.phone::after {
+  content: "";
+  position: absolute;
+  background: black;
+  width: 29%;
+  height: 4.3%;
+  left: 35.5%;
+  top: 2.7%;
+  border-radius: 50px;
+}
+figcaption {
+  position: absolute;
+  bottom: 19%;
+  right: 0;
+  background: #fffdf9;
+  box-shadow: 0 10px 30px #342f2526, 0 2px 6px #342f2514;
+  border-radius: 60px;
+  padding: .55em 1.2em .55em .55em;
+  font-size: clamp(16px, 1.5vw, 21px);
+  letter-spacing: -.03em;
+  gap: .6em;
+}
+figcaption svg {
+  width: 1.3em;
+  padding: .48em;
+  border-radius: 50%;
+  color: white;
+  background: #a03a13;
+}
+@media (max-width: 760px) {
+  body { width: 88% }
+  header { padding: 16px 0 }
+  .brand { font-size: 24px; gap: 4px }
+  .brand img { width: 35px; height: 35px }
+  nav { gap: 16px; font-size: 14px }
+  main { display: block; text-align: center; padding: 40px 0 }
+  h1 { font-size: min(18vw, 90px); margin-bottom: 20px }
+  p { margin: 0 auto 16px; font-size: 17px }
+  figure { max-width: 480px; margin: 40px auto 10px }
+  .phone { width: min(63%, 270px) }
+}
