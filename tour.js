@@ -1,56 +1,6 @@
 // A self-contained illustration. No microphone, network or personal data.
 (() => {
-  const strings = {
-    en: {
-      titles: ['Say what you spent.', 'Check and save.', 'See your week.'],
-      steps: [
-        'With Pullar Premium, tap the mic and describe a purchase or payment.',
-        'Check the amount and category. You can edit either one before you save.',
-        'See the new balance, daily spending and totals by category. Income changes your balance without adding to expenses.'
-      ],
-      samples: ['Lunch', 'Taxi', 'Salary'],
-      speech: ['12 dollars for lunch', '18 dollars for a taxi', 'Salary of 3,200 dollars'],
-      cats: ['Eating out', 'Transport', 'Groceries', 'Salary'],
-      days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-      account: 'Sample account', balance: 'Balance', expenses: 'Expenses', average: 'Avg', breakdown: 'Spending by category',
-      recent: 'Recent transactions', save: 'Save', saved: 'Saved',
-      weekly: 'This week', edit: 'Review entry', label: 'Pullar demo', theme: 'Dark mode',
-      pause: 'Pause demo', play: 'Play demo', close: 'Close demo', choose: 'Sample transaction'
-    },
-    es: {
-      titles: ['Di cuánto gastaste.', 'Revisa y guarda.', 'Consulta tu semana.'],
-      steps: [
-        'Con Pullar Premium, toca el micrófono y describe una compra o un ingreso.',
-        'Comprueba el importe y la categoría. Puedes modificar ambos antes de guardar.',
-        'Consulta el saldo y los gastos por día y categoría. Los ingresos cambian tu saldo sin aumentar los gastos.'
-      ],
-      samples: ['Comida', 'Taxi', 'Sueldo'],
-      speech: ['12 dólares por la comida', '18 dólares de taxi', 'Sueldo de 3200 dólares'],
-      cats: ['Comidas', 'Transporte', 'Compras', 'Sueldo'],
-      days: ['Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá', 'Do'],
-      account: 'Cuenta de ejemplo', balance: 'Saldo', expenses: 'Gastos', average: 'Media', breakdown: 'Gastos por categoría',
-      recent: 'Movimientos recientes', save: 'Guardar', saved: 'Guardado',
-      weekly: 'Esta semana', edit: 'Revisar', label: 'Demo de Pullar', theme: 'Modo oscuro',
-      pause: 'Pausar demo', play: 'Reproducir demo', close: 'Cerrar demo', choose: 'Ejemplo'
-    },
-    ru: {
-      titles: ['Назовите сумму.', 'Проверьте запись.', 'Итоги недели.'],
-      steps: [
-        'В Pullar Premium нажмите на микрофон и скажите, сколько потратили или получили.',
-        'Проверьте сумму и категорию. Их можно изменить перед сохранением.',
-        'Посмотрите баланс и расходы по дням и категориям. Доходы меняют баланс, но не увеличивают расходы.'
-      ],
-      samples: ['Обед', 'Такси', 'Зарплата'],
-      speech: ['12 долларов за обед', '18 долларов за такси', 'Зарплата 3200 долларов'],
-      cats: ['Кафе', 'Транспорт', 'Продукты', 'Зарплата'],
-      days: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'],
-      account: 'Пример счёта', balance: 'Баланс', expenses: 'Расходы', average: 'В среднем', breakdown: 'Расходы по категориям',
-      recent: 'Последние операции', save: 'Сохранить', saved: 'Готово',
-      weekly: 'За неделю', edit: 'Проверка', label: 'Демо Pullar', theme: 'Тёмная тема',
-      pause: 'Пауза', play: 'Запустить демо', close: 'Закрыть демо', choose: 'Пример операции'
-    }
-  };
-  const t = strings[document.documentElement.lang] || strings.en;
+  const t = JSON.parse(document.querySelector('#tour-copy').textContent);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const preview = document.querySelector('#preview');
   const watch = document.querySelector('#watch');
@@ -81,7 +31,14 @@
     { amount: -18, category: 1 },
     { amount: 3200, category: 3 }
   ];
-  const dollars = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const currency = fractionDigits => new Intl.NumberFormat(document.documentElement.lang, {
+    style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol',
+    minimumFractionDigits: fractionDigits, maximumFractionDigits: fractionDigits
+  });
+  const precise = currency(2);
+  const whole = currency(0);
+  const dollars = (n, formatter = precise) => formatter.formatToParts(n)
+    .map(part => part.type === 'currency' ? '$' : part.value).join('');
   const amountText = n => (n < 0 ? '−' : '+') + dollars(Math.abs(n));
   const bars = [9,17,11,29,39,20,10,18,29,14,10,21,44,34,18,26,12,8,17,33,45,21,11,18,9,14,25,36,21,13,20,11,6];
   const tour = document.createElement('div');
@@ -92,7 +49,7 @@
     <div class="model" role="img" aria-label="">
       <div class="device" aria-hidden="true">
         <div class="screen">
-          <div class="status"><b>9:41</b><i></i>
+          <div class="status" dir="ltr"><b>9:41</b><i></i>
             <svg viewBox="0 0 70 14" fill="currentColor">
               <path d="M0 13V9h3v4zm5 0V6h3v7zm5 0V3h3v10zm5 0V0h3v13z"/>
               <path d="M24 4q9-8 18 0l-2 2q-7-6-14 0zm3 3q6-5 12 0l-2 2q-4-3-8 0zm3 3q3-3 6 0l-3 3z"/>
@@ -117,7 +74,7 @@
           </svg>
           <span class="sunday"></span>
           </div>
-          <div class="axis">${t.days.map(d => `<span>${d}</span>`).join('')}</div>
+          <div class="axis" dir="ltr">${t.days.map(d => `<span>${d}</span>`).join('')}</div>
           <div class="categories">
             <b>${t.breakdown}</b>
             <div class="tiles">${[0,1,2].map(i => `<div>${badge(i)}${t.cats[i]}<strong></strong></div>`).join('')}</div>
@@ -130,7 +87,7 @@
         <div class="record">
           <span class="voice">${icon('mic')}</span>
           <div><div class="bars">${bars.map((v,i) => `<i style="height:${v*2}%;animation-delay:-${i*173}ms"></i>`).join('')}</div>
-          <strong class="phrase"></strong></div>
+          <strong class="phrase" dir="auto" lang="${t.speechLang || document.documentElement.lang}"></strong></div>
         </div>
         <div class="review">
           <div>${t.edit}<b class="save">${t.save}</b></div>
@@ -199,7 +156,7 @@
     const sum = costs.reduce((a, b) => a + b, 0);
     const sunday = 20 - Math.min(delta, 0);
     const end = 126 - sunday * 1.25;
-    find('.sunday').textContent = '$' + sunday;
+    find('.sunday').textContent = dollars(sunday, whole);
     find('.sunday').style.top = (end / 134 * 100) + '%';
     const curve = `M-10 106 H25 C48 106 52 36 75 36 S102 91 125 91 S152 18.5 175 18.5 S202 81 225 81 S252 43.5 275 43.5 S302 ${end} 325 ${end} H360`;
     tour.dataset.step = chapter;

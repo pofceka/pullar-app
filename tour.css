@@ -298,3 +298,45 @@ body:has(dialog[open]) { overflow: hidden }
   .chapter span { font-size: 14px }
   .theatre .toolbar { padding-inline: 4px }
 }
+
+/* The chart always runs Monday to Sunday. Labels follow the reading direction. */
+.model, .chapter { text-align: start }
+.utilities span { margin-right: 0; margin-inline-end: auto }
+.entries strong, .draft strong, .share strong { margin-left: 0; margin-inline-start: auto }
+/* Keep the currency sign and amount together, even in an RTL sentence. */
+.entries strong, .draft strong, .share strong, .balance strong, .tiles strong, .spent, .sunday {
+  white-space: nowrap;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+[dir=rtl] .balance strong, [dir=rtl] .tiles strong { text-align: right }
+html:not([lang=en]) .tiles strong { font-size: 3.55cqw }
+.axis span { flex: 1; text-align: center }
+.axis { margin-inline: 0 }
+.samples { margin-right: 0; margin-inline-end: auto; flex-wrap: wrap }
+.toolbar { flex-wrap: wrap }
+.chapter { min-width: 0 }
+[dir=rtl] .callout { right: auto; left: 35% }
+[dir=rtl] [data-step="1"] .callout { transform: translate(-29cqw,-1cqw) }
+[dir=rtl] [data-step="2"] .callout { transform: translate(-39cqw,-3cqw) }
+[dir=rtl] .theatre .callout { left: -8%; transform: none }
+[dir=rtl] .theatre [data-step="2"] .callout { transform: translateY(-3cqw) }
+html:not([lang=en]) .phrase { font-size: 5cqw }
+html:not([lang=en]) .tiles > div { font-size: 2.95cqw; overflow-wrap: anywhere }
+html:not([lang=en]) .axis { font-size: 2.8cqw }
+html:not([lang=en]) .chapter span { hyphens: auto }
+@media (max-width: 1080px) {
+  [dir=rtl] #preview .callout { left: 8% }
+  [dir=rtl] #preview [data-step="1"] .callout { transform: translate(-12cqw,-1cqw) }
+  [dir=rtl] #preview [data-step="2"] .callout { transform: translate(-14cqw,-3cqw) }
+}
+@media (max-width: 840px) {
+  [dir=rtl] #preview .callout { left: -8%; transform: none }
+  [dir=rtl] #preview [data-step="1"] .callout { transform: translateY(-2cqw) }
+  [dir=rtl] #preview [data-step="2"] .callout { transform: translateY(-3cqw) }
+  .chapter { text-align: center }
+  .toolbar { gap: 0 }
+  .samples { max-width: calc(100% - 88px) }
+  .samples button { padding-inline: 6px; overflow-wrap: anywhere }
+  .chapters { width: 100% }
+}

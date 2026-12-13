@@ -72,7 +72,7 @@ header, footer, nav, .brand, .get, .cta, .actions, #watch, .row {
   align-items: center;
 }
 header, footer, .row { justify-content: space-between }
-header { height: 96px; position: relative; z-index: 2 }
+header { gap: 12px; height: 96px; position: relative; z-index: 2 }
 .brand { gap: 7px; font-size: 28px; font-weight: bold; letter-spacing: -.04em }
 .brand img { width: 1.43em; height: auto }
 nav { gap: clamp(22px,3vw,44px); font-size: 15px }
@@ -88,7 +88,7 @@ nav a { padding: 12px 0 }
   min-height: 44px;
   width: fit-content;
 }
-.get svg, .cta svg { width: 17px; height: 21px; margin-top: -3px }
+.get img, .cta img { width: 17px; height: 21px; margin-top: -3px }
 .get:hover, .cta:hover { color: white; background: var(--rust) }
 #menu { display: none }
 .hero {
@@ -176,12 +176,12 @@ summary::after {
 }
 summary::-webkit-details-marker { display: none }
 details[open] summary::after { transform: rotate(45deg) }
-details + details, .resources a + a { border-top: 1px solid var(--line) }
+#faq details + details, .resources a + a { border-top: 1px solid var(--line) }
 #faq p { margin-top: -6px; font-size: 17px; max-width: 32em }
-.close { padding: 60px 6% clamp(160px,20vw,300px); background: url(hills.webp) center bottom/100% 100%; text-align: center }
+.close { padding: 60px 6% clamp(160px,20vw,300px); background: url(hills.webp) center bottom/100% 100% no-repeat; text-align: center }
 .close h2 { margin: 20px 0 38px }
 footer { padding: 30px 0; flex-wrap: wrap; gap: 18px }
-.languages { gap: 20px }
+
 .reading { width: var(--width); max-width: 730px; margin: 6vw auto 10vw }
 .reading h1 { font-size: clamp(34px, 6vw, 72px); line-height: 1.06; overflow-wrap: anywhere; margin-bottom: 28px }
 .reading h2 { font-size: clamp(26px, 4vw, 36px); line-height: 1.15; margin: 48px 0 16px }
@@ -204,7 +204,7 @@ output { white-space: pre-line; font-weight: 700; line-height: 1.8 }
   :root { --width: 90% }
   header { height: 76px }
   .brand { font-size: 24px; gap: 5px }
-  .get { margin-left: auto; font-size: 14px; padding: 0 17px; min-height: 40px }
+  .get { margin-inline-start: 0; font-size: 14px; padding: 0 17px; min-height: 40px }
   #menu { order: 3; display: grid; width: 44px; height: 44px; align-content: center; gap: 6px; justify-items: center; margin: 0 -8px 0 8px }
   #menu span { width: 22px; height: 1.6px; background: currentColor; transition: transform .2s }
   #menu[aria-expanded=true] span:first-child { transform: translateY(3.8px) rotate(45deg) }
@@ -223,12 +223,9 @@ output { white-space: pre-line; font-weight: 700; line-height: 1.8 }
   .split h2 { margin-bottom: 25px; font-size: clamp(38px,9vw,56px) }
   .split p { max-width: 26em }
   .chart { margin-top: 40px }
-  footer .languages { width: 100%; order: 3 }
   .close { background-size: auto 100% }
 }
 @media (max-width: 560px) {
-  header:has(.languages) { flex-wrap: wrap; height: auto; padding-top: 18px }
-  header .languages { order: 3; width: 100%; justify-content: center; padding-top: 8px }
   .reading { margin: 42px auto 72px }
   .hero { padding-top: 29px; padding-bottom: 28px }
   .actions { gap: 16px }
@@ -245,4 +242,92 @@ output { white-space: pre-line; font-weight: 700; line-height: 1.8 }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important }
+}
+
+/* Every language links to the same page in the other locales. */
+.locale { margin-inline-start: auto }
+.locale summary { gap: 8px; padding: 10px; font-size: 15px; min-height: 44px }
+.locale summary svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6 }
+.locale summary::after {
+  width: 7px;
+  height: 7px;
+  margin: -4px 2px 0;
+  mask: none;
+  background: transparent;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.locale[open] summary::after { transform: translateY(3px) rotate(225deg) }
+.locale nav {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 90%;
+  width: min(100%,610px);
+  max-height: min(65svh,490px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--paper);
+  box-shadow: 0 16px 45px #4122092b;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,158px),1fr));
+  padding: 12px;
+  gap: 3px;
+}
+.locale nav a { padding: 10px; border-radius: 10px; font: 16px/1.5 system-ui,sans-serif }
+.locale nav a:hover, .locale nav a:focus-visible { background: #eee7de }
+.locale nav a[aria-current] { background: var(--rust); color: white }
+header:has(#links) .locale { margin-inline-start: 0 }
+header #links { gap: clamp(16px,2.2vw,36px) }
+header .get { white-space: nowrap }
+.actions { flex-wrap: wrap }
+.actions img { flex-shrink: 0 }
+.resources a, footer nav, h2, .chapter, #week label { overflow-wrap: anywhere }
+footer nav { flex-wrap: wrap }
+.reading .resources { margin-top: 36px }
+.reading .resources a { text-decoration: underline }
+#week input { min-width: 0; flex-shrink: 0 }
+html:not([lang=en]) .hero h1 { font-size: clamp(36px,5.15vw,76px); overflow-wrap: anywhere }
+html:is([lang=ar],[lang=he],[lang=ur],[lang=th],[lang=hi],[lang=bn],[lang=ta],[lang=te],[lang=ml],[lang=gu],[lang=mr],[lang=or],[lang=kn],[lang=pa]) :is(h1,h2,em,p) {
+  letter-spacing: normal;
+  line-height: 1.38;
+  font-style: normal;
+}
+[dir=rtl] .resources a::after { margin-inline: auto 0; transform: rotate(180deg) }
+[dir=rtl] .landscape { position: relative; isolation: isolate; background-image: none }
+[dir=rtl] .landscape::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(hills.webp) center bottom/100% 100% no-repeat;
+  transform: scaleX(-1);
+}
+@media (max-width: 840px) {
+  header { gap: 6px }
+  header:has(#links) .locale { margin-inline-start: auto }
+  html:not([lang=en]) .hero h1 { font-size: clamp(30px,10vw,64px) }
+  .brand img { width: 32px }
+  .get { padding-inline: 12px; gap: 6px }
+  .actions { justify-content: center }
+  #watch { white-space: normal; max-width: 50% }
+  #watch svg { flex-shrink: 0 }
+  [dir=rtl] .landscape::before { background-size: auto 98%; background-position: 75% bottom }
+}
+@media (max-width: 560px) {
+  .locale summary span { display: none }
+  #menu { margin-inline-start: 0 }
+  .locale summary { padding-inline: 6px }
+  .get { font-size: 13px }
+  .locale nav { grid-template-columns: 1fr 1fr; padding: 6px }
+  .locale nav a { font-size: 14px; padding: 12px 6px; overflow-wrap: anywhere }
+  .actions { gap: 12px }
+  .actions .cta { padding-inline: 14px }
+}
+@media (max-width: 370px) {
+  header { gap: 3px }
+  .get img { display: none }
+  .brand { font-size: 21px }
 }
